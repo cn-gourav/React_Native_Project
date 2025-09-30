@@ -1,0 +1,44 @@
+import React from 'react';
+import {
+  StyleSheet,
+  Text,
+  View,
+  SafeAreaView,
+  useColorScheme,
+} from 'react-native';
+
+const App = () => {
+  const isDarkMode = useColorScheme() === 'dark';
+  return (
+    <View style={styles.container}>
+      <Text style={isDarkMode ? styles.WhiteText : styles.darkText}>Hello</Text>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    height: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  text: {
+    fontSize: 30,
+    fontWeight: 500,
+  },
+
+  WhiteText: {
+    color: 'white',
+    backgroundColor: 'red',
+    paddingHorizontalf: 30,
+  },
+
+  darkText: {
+    color: 'dark',
+    backgroundColor: 'lightblue',
+    paddingHorizontal: 30,
+  },
+});
+
+export default App;
