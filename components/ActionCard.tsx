@@ -55,6 +55,7 @@ const styles = StyleSheet.create({
     height: 360,
     marginVertical: 12,
     marginHorizontal: 16,
+    borderRadius: 5,
   },
   elevatedCard: {
     backgroundColor: '#e07c24',
