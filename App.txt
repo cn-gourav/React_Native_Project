@@ -1,0 +1,55 @@
+import { StyleSheet, Text, View, Image, Button, TextInput } from 'react-native';
+import { useState } from 'react';
+// import { TextInput } from 'react-native/types_generated/index';
+
+const App = () => {
+  const [text, settext] = useState('');
+  const [sumittext, setSumittext] = useState('');
+
+  const handleSubmit = () => {
+    setSumittext(text);
+    settext('');
+  };
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Kese Ho App !!</Text>
+
+      <TextInput
+        placeholder="Enter a value .."
+        value={text}
+        onChangeText={settext}
+        style={styles.input}
+        multiline
+      />
+
+      <Button title="Submit" onPress={handleSubmit}></Button>
+
+      {sumittext ? <Text> Result : {sumittext}</Text> : null}
+    </View>
+  );
+};
+
+export default App;
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+    gap: 10,
+  },
+
+  title: {
+    fontSize: 20,
+    fontWeight: 500,
+  },
+
+  input: {
+    width: '100%',
+    padding: 5,
+    borderWidth: 2,
+    borderRadius: 50,
+    paddingVertical: 10,
+  },
+});
